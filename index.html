@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyperswitch 展示站｜開源支付平台</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#0f0b1e;color:#ece9ff;line-height:1.6}
+a{color:#c4b5fd}.wrap{max-width:1120px;margin:auto;padding:20px}.banner{background:#7c2d12;border:1px solid #fb923c;padding:14px 18px;border-radius:14px}
+h1{font-size:2.2rem;margin:.4em 0}.sub{color:#b8b0d8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:18px 0}
+.card{background:#1b1533;border:1px solid #3a2f63;border-radius:16px;padding:18px}label{display:block;margin:10px 0 4px;color:#cfc7f5}
+input,select,button{width:100%;padding:10px;border-radius:10px;border:1px solid #4c3f82;background:#120d28;color:#fff;font-size:1rem}
+button{background:#7c3aed;border:0;cursor:pointer;font-weight:700;margin-top:12px}button:hover{background:#6d28d9}
+.out{background:#120d28;border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap;min-height:54px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1px solid #3a2f63;padding:7px;text-align:left}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.8rem}.ok{background:#14532d}.mock{background:#713f12}.block{background:#7f1d1d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.kpi{background:#120d28;border-radius:12px;padding:12px;text-align:center}
+.kpi b{font-size:1.5rem;color:#c4b5fd;display:block}small{color:#9a90c4}.bar{height:14px;background:#120d28;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#8b5cf6}</style></head><body><div class="wrap">
+<div class="banner"><b>⚠️ 誠實標示：</b>本站依原版公開文件／README 規格重現，<b>不是原版軟體</b>，未執行、未安裝原版。所有付款為瀏覽器內紙上模擬，<b>不真付款、不連真帳戶、請勿輸入真卡號</b>（請用測試卡 4242…）。原版 repo：<a href="https://github.com/juspay/hyperswitch" target="_blank" rel="noopener">github.com/juspay/hyperswitch</a>（約 47,100 星，ledger 2026-12-30）</div>
+<h1>💳 Hyperswitch 開源支付平台</h1><p class="sub">白話講：商家不用一家一家接 Stripe、Adyen、PayPal 等支付商，Hyperswitch 當「總機」：一支 API 接上百家支付商，自動挑成功率高、費用低的那家送單，失敗自動換一家重試，還附結帳頁、退款、對帳與防詐。</p>
+
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<section class="card"><h2>1️⃣ 結帳模擬（核心迴圈）</h2>
+<label>金額</label><input type="number" id="amt" value="1290" min="1">
+<label>幣別</label><select id="cur"><option>TWD</option><option>USD</option><option>EUR</option><option>JPY</option></select>
+<label>付款方式</label><select id="method"><option value="card">信用卡</option><option value="wallet">電子錢包</option><option value="bank">銀行轉帳</option><option value="bnpl">先買後付 BNPL</option></select>
+<label>測試卡號（勿填真卡）</label><input id="card" value="4242 4242 4242 4242">
+<label>路由策略</label><select id="strategy"><option value="success">成功率優先</option><option value="cost">費用優先</option><option value="volume">流量分配</option></select>
+<button id="btnPay">▶ 模擬付款（不真扣款）</button><div class="out" id="payOut">按按鈕跑一筆模擬交易，看智能路由怎麼挑支付商。</div></section>
+
+<section class="card"><h2>2️⃣ 支付商連接器看板</h2><table id="conn"><tr><th>支付商</th><th>成功率</th><th>費率</th><th>支援</th></tr></table>
+<small>成功率/費率為示範數字，非各廠真實報價。原版宣稱串接上百家連接器。</small>
+<label>依付款方式篩選</label><select id="filter"><option value="">全部</option><option value="card">信用卡</option><option value="wallet">錢包</option><option value="bank">銀行</option><option value="bnpl">BNPL</option></select></section>
+
+<section class="card"><h2>3️⃣ 交易紀錄／退款／爭議</h2><div id="txns"><small>尚無模擬交易，先跑左邊結帳。</small></div>
+<button id="btnRefund">對最新一筆模擬退款</button><div class="out" id="refundOut"></div></section>
+
+<section class="card"><h2>4️⃣ 路由規則編輯（子集）</h2>
+<label>金額大於</label><input type="number" id="ruleAmt" value="5000">
+<label>就優先走</label><select id="ruleConn"></select>
+<button id="btnRule">儲存規則（本頁生效）</button><div class="out" id="ruleOut">尚未設定規則。儲存後再模擬大額付款會看到規則命中。</div></section>
+
+<section class="card"><h2>5️⃣ 卡片金庫 Vault（token 化 mock）</h2>
+<p>原版把卡號換成 token 保存，商家不碰真卡號，降低 PCI 合規負擔。</p>
+<button id="btnVault">把上方測試卡 token 化</button><div class="out" id="vaultOut"></div></section>
+
+<section class="card"><h2>6️⃣ 防詐與 3DS 示意</h2>
+<label>風險分數（0–100）<span id="riskVal">30</span></label><input type="range" id="risk" min="0" max="100" value="30">
+<button id="btnRisk">判定處置</button><div class="out" id="riskOut"></div>
+<h3>成功率提升示意</h3><div class="bar"><i id="bar1" style="width:82%"></i></div><small>單一支付商約 82%（示意）</small>
+<div class="bar"><i id="bar2" style="width:93%;background:#34d399"></i></div><small>智能路由＋失敗重試約 93%（示意）</small></section>
+</div>
+
+<section class="card"><h2>📋 規格覆蓋清單（依原版 README／文件盤點編號）</h2>
+<p><span class="tag ok">✅ 真能操作</span> <span class="tag mock">🟡 mock／子集</span> <span class="tag block">⛔ blocked</span></p>
+<table id="cov"><tr><th>#</th><th>原版規格項目</th><th>狀態</th><th>本站對應</th></tr></table><p id="covSum"></p></section>
+<footer><small>Hyperswitch 原版：Juspay 開源支付協調平台（Rust），Apache 授權（ledger 記錄）。本站僅教學展示。</small></footer></div>
+<script>
+"use strict";const $=id=>document.getElementById(id);
+const CONN=[{n:"Stripe（示範）",sr:92,fee:2.9,m:["card","wallet","bnpl"]},{n:"Adyen（示範）",sr:94,fee:2.6,m:["card","bank","wallet"]},
+{n:"PayPal（示範）",sr:90,fee:3.4,m:["wallet","card"]},{n:"Checkout.com（示範）",sr:91,fee:2.7,m:["card","bank"]},
+{n:"本地銀行閘道（示範）",sr:88,fee:1.8,m:["bank","card"]},{n:"BNPL 廠商（示範）",sr:89,fee:4.5,m:["bnpl"]}];
+let txns=[],rule=null,seq=1000;
+function renderConn(f=""){const rows=CONN.filter(c=>!f||c.m.includes(f));
+$("conn").innerHTML="<tr><th>支付商</th><th>成功率</th><th>費率</th><th>支援</th></tr>"+rows.map(c=>`<tr><td>${c.n}</td><td>${c.sr}%</td><td>${c.fee}%</td><td>${c.m.join("/")}</td></tr>`).join("");}
+renderConn();$("filter").onchange=e=>renderConn(e.target.value);
+$("ruleConn").innerHTML=CONN.map(c=>`<option>${c.n}</option>`).join("");
+function kpis(){const ok=txns.filter(t=>t.status==="成功").length,vol=txns.filter(t=>t.status==="成功").reduce((s,t)=>s+t.amt,0);
+$("kpis").innerHTML=[["模擬交易",txns.length],["成功",ok],["成功率",txns.length?Math.round(ok/txns.length*100)+"%":"—"],["模擬金額",vol.toLocaleString()]]
+.map(k=>`<div class="kpi"><b>${k[1]}</b>${k[0]}</div>`).join("");}kpis();
+function luhn(num){const d=num.replace(/\D/g,"");if(d.length<12)return false;let s=0;for(let i=0;i<d.length;i++){let x=+d[d.length-1-i];if(i%2){x*=2;if(x>9)x-=9;}s+=x;}return s%10===0;}
+$("btnPay").onclick=()=>{const amt=+$("amt").value,method=$("method").value;
+if(method==="card"&&!luhn($("card").value)){$("payOut").textContent="❌ 卡號檢核（Luhn）未通過。請用測試卡 4242 4242 4242 4242，勿填真卡。";return;}
+let pool=CONN.filter(c=>c.m.includes(method)).slice();if(!pool.length){$("payOut").textContent="無支援此方式的連接器。";return;}
+const strat=$("strategy").value;
+pool.sort((a,b)=>strat==="cost"?a.fee-b.fee:strat==="volume"?0:b.sr-a.sr);
+let log=[],chosen=null;
+if(rule&&amt>rule.amt){const rc=pool.find(c=>c.n===rule.conn);if(rc){pool=[rc,...pool.filter(c=>c!==rc)];log.push(`🎯 命中路由規則：金額>${rule.amt} 優先 ${rule.conn}`);}}
+for(const c of pool){const roll=Math.random()*100;log.push(`→ 送 ${c.n}（成功率 ${c.sr}%）：擲骰 ${roll.toFixed(0)} ${roll<c.sr?"✅ 成功":"❌ 失敗，自動換下一家重試"}`);
+if(roll<c.sr){chosen=c;break;}}
+const status=chosen?"成功":"失敗";const fee=chosen?(amt*chosen.fee/100).toFixed(2):"—";
+txns.unshift({id:"pay_"+(++seq),amt,cur:$("cur").value,conn:chosen?chosen.n:"—",status});
+$("payOut").textContent=log.join("\n")+`\n結果：${status}${chosen?`，由 ${chosen.n} 處理，手續費示範 ${fee} ${$("cur").value}`:"（全部連接器皆失敗）"}\n（紙上模擬，未真扣款）`;
+renderTxns();kpis();};
+function renderTxns(){$("txns").innerHTML=txns.length?("<table><tr><th>交易ID</th><th>金額</th><th>支付商</th><th>狀態</th></tr>"+
+txns.slice(0,8).map(t=>`<tr><td>${t.id}</td><td>${t.amt.toLocaleString()} ${t.cur}</td><td>${t.conn}</td><td>${t.status}</td></tr>`).join("")+"</table>"):"<small>尚無模擬交易。</small>";}
+$("btnRefund").onclick=()=>{const t=txns.find(x=>x.status==="成功");
+$("refundOut").textContent=t?`↩️ 已模擬退款：${t.id} 全額 ${t.amt.toLocaleString()} ${t.cur} 退回原付款方式（未真退款）。爭議/拒付流程原版另有管理介面，本站僅標示。`:"沒有成功的模擬交易可退，先跑一筆結帳。";};
+$("btnRule").onclick=()=>{rule={amt:+$("ruleAmt").value,conn:$("ruleConn").value};
+$("ruleOut").textContent=`✅ 規則已儲存：金額 > ${rule.amt} 優先走 ${rule.conn}。去模擬一筆大額付款驗證。`;};
+$("btnVault").onclick=()=>{const d=$("card").value.replace(/\D/g,"");
+$("vaultOut").textContent=d.length>=12?`🔐 token：tok_${Math.random().toString(36).slice(2,10)}（卡末四碼 ${d.slice(-4)}）\n商家只存 token，不存卡號——這就是 Vault 的用途（mock，未真保存）。`:"請先填測試卡號。";};
+$("risk").oninput=e=>$("riskVal").textContent=e.target.value;
+$("btnRisk").onclick=()=>{const r=+$("risk").value;
+$("riskOut").textContent=r<40?"🟢 低風險：直接放行，免 3DS 驗證（提升結帳成功率）。":r<75?"🟡 中風險：觸發 3DS 2.0 銀行驗證（簡訊/APP 確認）。":"🔴 高風險：攔截或人工審核，防盜刷與拒付。";};
+const COV=[["統一 API 串接多家支付商","mock","連接器看板＋模擬送單"],["智能路由（成功率/費用/流量）","ok","三種策略真能切換"],["失敗自動重試/換家（fallback）","ok","模擬中逐家重試"],["結帳頁 SDK（卡/錢包/BNPL/銀行）","mock","表單子集"],["卡號 Luhn 檢核","ok","真檢核（測試卡）"],["退款管理","mock","最新一筆模擬退款"],["爭議/拒付管理","mock","文字標示"],["路由規則引擎","ok","金額規則真生效"],["卡片金庫 Vault/token 化","mock","產生假 token"],["3DS 驗證流程","mock","風險分數判定示意"],["防詐/風險引擎串接","mock","滑桿示意"],["交易儀表板與成功率分析","ok","KPI 即時統計"],["訂閱/定期扣款","mock","未做排程，僅標示"],["分帳/平台市集付款","block","需真帳戶結算"],["真實支付商 API 串接","block","不連真帳戶/不真付款"],["PCI 合規託管環境","block","本站非合規環境"],["對帳/結算報表匯出","mock","交易表子集"],["多幣別與在地付款方式","mock","幣別選單子集"],["自架部署（Rust/DB/Redis）","block","不執行不安裝原版"],["Webhook 事件通知","block","無後端接收"]];
+$("cov").innerHTML+=COV.map((c,i)=>`<tr><td>${i+1}</td><td>${c[0]}</td><td>${c[1]==="ok"?"✅ 真能操作":c[1]==="mock"?"🟡 mock/子集":"⛔ blocked"}</td><td>${c[2]}</td></tr>`).join("");
+const n=s=>COV.filter(c=>c[1]===s).length;$("covSum").textContent=`共 ${COV.length} 項：✅ ${n("ok")}、🟡 ${n("mock")}、⛔ ${n("block")}。`;
+</script></body></html>
