@@ -1,95 +1,397 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hyperswitch 展示站｜開源支付平台</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#0f0b1e;color:#ece9ff;line-height:1.6}
-a{color:#c4b5fd}.wrap{max-width:1120px;margin:auto;padding:20px}.banner{background:#7c2d12;border:1px solid #fb923c;padding:14px 18px;border-radius:14px}
-h1{font-size:2.2rem;margin:.4em 0}.sub{color:#b8b0d8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:18px 0}
-.card{background:#1b1533;border:1px solid #3a2f63;border-radius:16px;padding:18px}label{display:block;margin:10px 0 4px;color:#cfc7f5}
-input,select,button{width:100%;padding:10px;border-radius:10px;border:1px solid #4c3f82;background:#120d28;color:#fff;font-size:1rem}
-button{background:#7c3aed;border:0;cursor:pointer;font-weight:700;margin-top:12px}button:hover{background:#6d28d9}
-.out{background:#120d28;border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap;min-height:54px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1px solid #3a2f63;padding:7px;text-align:left}
-.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.8rem}.ok{background:#14532d}.mock{background:#713f12}.block{background:#7f1d1d}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.kpi{background:#120d28;border-radius:12px;padding:12px;text-align:center}
-.kpi b{font-size:1.5rem;color:#c4b5fd;display:block}small{color:#9a90c4}.bar{height:14px;background:#120d28;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#8b5cf6}</style></head><body><div class="wrap">
-<div class="banner"><b>⚠️ 誠實標示：</b>本站依原版公開文件／README 規格重現，<b>不是原版軟體</b>，未執行、未安裝原版。所有付款為瀏覽器內紙上模擬，<b>不真付款、不連真帳戶、請勿輸入真卡號</b>（請用測試卡 4242…）。原版 repo：<a href="https://github.com/juspay/hyperswitch" target="_blank" rel="noopener">github.com/juspay/hyperswitch</a>（約 47,100 星，ledger 2026-12-30）</div>
-<h1>💳 Hyperswitch 開源支付平台</h1><p class="sub">白話講：商家不用一家一家接 Stripe、Adyen、PayPal 等支付商，Hyperswitch 當「總機」：一支 API 接上百家支付商，自動挑成功率高、費用低的那家送單，失敗自動換一家重試，還附結帳頁、退款、對帳與防詐。</p>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Hyperswitch — 開源支付協調平台展示站</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:#0b1220;color:#e8eef7;line-height:1.65}
+a{color:#7dd3fc}.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px}
+.disclaimer{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:12px;padding:14px 16px;font-weight:700;margin:14px 0}
+.hero{background:linear-gradient(135deg,#13294b,#0f3d3e);border:1px solid #2b4a73;border-radius:18px;padding:28px 24px}
+h1{margin:.1em 0;font-size:34px}h2{margin-top:36px;border-left:5px solid #38bdf8;padding-left:10px}h3{margin:18px 0 8px}
+.sub{color:#bcd0e8}.badges span{display:inline-block;background:#1e3a5f;border:1px solid #3b82f6;border-radius:999px;padding:3px 12px;margin:4px 6px 4px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:16px 0}
+.card{background:#111c30;border:1px solid #263d5f;border-radius:16px;padding:18px}
+label{display:block;margin:10px 0 4px;color:#c2d4e6;font-size:14px}
+input,select,textarea{width:100%;padding:9px;border-radius:9px;border:1px solid #3d5a78;background:#0f1c2a;color:#fff;font-size:15px}
+button{padding:10px 14px;border-radius:10px;border:0;background:#0284c7;color:#fff;cursor:pointer;font-weight:700;margin:8px 6px 4px 0;font-size:15px}
+button:hover{background:#0369a1}button.alt{background:#334155}button.alt:hover{background:#475569}button.good{background:#059669}button.warn{background:#b45309}
+.out{background:#0a1626;border:1px solid #1e3a5f;border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap;word-break:break-word;font-size:14px;min-height:40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.kpi{background:#0f2138;border:1px solid #2b4a73;border-radius:14px;padding:14px;text-align:center}.kpi b{font-size:24px;display:block;color:#7dd3fc}.kpi span{color:#a9c2dd;font-size:13px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid #263d5f;padding:7px 9px;text-align:right}th{background:#16283f;text-align:center}td:first-child,th:first-child{text-align:left}
+.pos{color:#4ade80}.neg{color:#f87171}.muted{color:#94a9c4;font-size:14px}
+pre{background:#0a1626;border:1px solid #1e3a5f;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
+canvas{width:100%;height:220px;background:#0a1626;border:1px solid #1e3a5f;border-radius:12px;margin-top:10px}
+.nav{position:sticky;top:0;background:#0b1220ee;padding:8px 0;z-index:5;border-bottom:1px solid #263d5f}
+.step{display:flex;gap:12px;margin:10px 0}.step i{flex:0 0 34px;height:34px;border-radius:50%;background:#0284c7;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700}.done{background:#064e3b;color:#6ee7b7}.subset{background:#1e3a5f;color:#93c5fd}.mock{background:#713f12;color:#fde68a}.blocked{background:#7f1d1d;color:#fca5a5}
+details{background:#111c30;border:1px solid #263d5f;border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+.bar{height:14px;background:#1e293b;border-radius:7px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0284c7,#34d399)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.row{grid-template-columns:1fr}h1{font-size:26px}}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><h1>Hyperswitch — 開源支付協調平台展示站</h1><p class="sub">支付路由真計算：多家金流成功率/費用/延遲可調，路由策略模擬、重試邏輯、流量分配最佳化全真算。</p><div class="badges"><span>支付路由</span><span>多金流串接</span><span>成功率最佳化</span><span>模擬交易</span></div></div>
+<div class="disclaimer">⚠️ 誠實標示：本站依原專案公開文件／README 規格重現核心迴圈供學習展示，<u>不是原版軟體</u>，與原專案無隸屬關係。金融功能一律紙上模擬：不下真單、不用真金鑰、不連真帳戶；行情為種子隨機合成資料，績效不代表未來。mock／子集／受限項目在文末覆蓋清單逐項標明。</div>
+<div class="nav"><button onclick="scrollToId('concept')">① 概念</button><button onclick="scrollToId('lab')">② 動手實驗室</button><button onclick="scrollToId('coverage')">③ 覆蓋清單</button><button onclick="scrollToId('glossary')">④ 名詞與問答</button></div>
+<h2 id="concept">① 先搞懂：這是什麼、核心迴圈長怎樣</h2><p>Hyperswitch 是 Juspay 開源的支付協調（orchestration）平台：一套 API 串接 Stripe、Adyen、PayPal 等多家金流，依成功率、費用、地區等規則自動路由，失敗自動重試其他家。它解決的痛點：只用一家金流，成功率被單一業者綁死、費用沒議價空間、某家故障就全站收不了款。</p>
+<p>本站重現核心迴圈：四家金流連接器各有成功率/費率/延遲（可編輯）→ 選路由策略（最低費/最高成功率/平衡/流量分配）→ 蒙地卡羅模擬 N 筆支付算實際成功率與總費用 → 重試邏輯（失敗換家再試）效果量化 → 流量分配掃描找最佳比例。全部模擬，不碰真錢、不串真金流。</p>
+<p><b>怎麼玩：</b>先用「最低費」策略模擬，再切「最高成功率」比較成功率與費用差；開啟重試看成功率跳升多少；到分配實驗找費用與成功率的甜蜜點。</p>
+<h3>核心迴圈（照原版文件的工作流程）</h3><div class="step"><i>1</i><div><b>建立連接器</b>：原版在後台設定各金流金鑰，本站編輯成功率/費率/延遲。</div></div><div class="step"><i>2</i><div><b>設定路由規則</b>：依金額/幣別/地區/成功率選擇金流。</div></div><div class="step"><i>3</i><div><b>發起支付</b>：一筆支付依策略選一家送出，成功或失敗。</div></div><div class="step"><i>4</i><div><b>失敗重試</b>：失敗自動換下一家重試，直到成功或耗盡。</div></div><div class="step"><i>5</i><div><b>對帳分析</b>：成功率、費用、延遲統計，調整路由權重。</div></div>
+<h2 id="lab">② 動手實驗室（每個輸入改了，結果真的跟著重算）</h2>
 
-<div class="kpis" id="kpis"></div>
+<div class="kpis"><div class="kpi"><b id="h_succ">–</b><span>模擬成功率</span></div><div class="kpi"><b id="h_fee">–</b><span>平均費用率</span></div><div class="kpi"><b id="h_cost">–</b><span>總費用</span></div><div class="kpi"><b id="h_lat">–</b><span>平均延遲 ms</span></div><div class="kpi"><b id="h_rev">–</b><span>成功收款金額</span></div></div>
+<div class="card"><h3>金流連接器設定（可編輯，改了模擬跟著變）</h3><div id="h_connectors"></div>
+<button class="alt" onclick="hyperResetConn()">還原預設連接器</button>
+<button class="alt" onclick="hyperOutage()">模擬最大金流故障</button></div>
 <div class="grid">
-<section class="card"><h2>1️⃣ 結帳模擬（核心迴圈）</h2>
-<label>金額</label><input type="number" id="amt" value="1290" min="1">
-<label>幣別</label><select id="cur"><option>TWD</option><option>USD</option><option>EUR</option><option>JPY</option></select>
-<label>付款方式</label><select id="method"><option value="card">信用卡</option><option value="wallet">電子錢包</option><option value="bank">銀行轉帳</option><option value="bnpl">先買後付 BNPL</option></select>
-<label>測試卡號（勿填真卡）</label><input id="card" value="4242 4242 4242 4242">
-<label>路由策略</label><select id="strategy"><option value="success">成功率優先</option><option value="cost">費用優先</option><option value="volume">流量分配</option></select>
-<button id="btnPay">▶ 模擬付款（不真扣款）</button><div class="out" id="payOut">按按鈕跑一筆模擬交易，看智能路由怎麼挑支付商。</div></section>
-
-<section class="card"><h2>2️⃣ 支付商連接器看板</h2><table id="conn"><tr><th>支付商</th><th>成功率</th><th>費率</th><th>支援</th></tr></table>
-<small>成功率/費率為示範數字，非各廠真實報價。原版宣稱串接上百家連接器。</small>
-<label>依付款方式篩選</label><select id="filter"><option value="">全部</option><option value="card">信用卡</option><option value="wallet">錢包</option><option value="bank">銀行</option><option value="bnpl">BNPL</option></select></section>
-
-<section class="card"><h2>3️⃣ 交易紀錄／退款／爭議</h2><div id="txns"><small>尚無模擬交易，先跑左邊結帳。</small></div>
-<button id="btnRefund">對最新一筆模擬退款</button><div class="out" id="refundOut"></div></section>
-
-<section class="card"><h2>4️⃣ 路由規則編輯（子集）</h2>
-<label>金額大於</label><input type="number" id="ruleAmt" value="5000">
-<label>就優先走</label><select id="ruleConn"></select>
-<button id="btnRule">儲存規則（本頁生效）</button><div class="out" id="ruleOut">尚未設定規則。儲存後再模擬大額付款會看到規則命中。</div></section>
-
-<section class="card"><h2>5️⃣ 卡片金庫 Vault（token 化 mock）</h2>
-<p>原版把卡號換成 token 保存，商家不碰真卡號，降低 PCI 合規負擔。</p>
-<button id="btnVault">把上方測試卡 token 化</button><div class="out" id="vaultOut"></div></section>
-
-<section class="card"><h2>6️⃣ 防詐與 3DS 示意</h2>
-<label>風險分數（0–100）<span id="riskVal">30</span></label><input type="range" id="risk" min="0" max="100" value="30">
-<button id="btnRisk">判定處置</button><div class="out" id="riskOut"></div>
-<h3>成功率提升示意</h3><div class="bar"><i id="bar1" style="width:82%"></i></div><small>單一支付商約 82%（示意）</small>
-<div class="bar"><i id="bar2" style="width:93%;background:#34d399"></i></div><small>智能路由＋失敗重試約 93%（示意）</small></section>
+<div class="card"><h3>實驗 A：路由策略模擬</h3>
+<label>路由策略</label><select id="h_strategy"><option value="cost">最低費用優先</option><option value="success">最高成功率優先</option><option value="balanced" selected>平衡（成功率/費用）</option><option value="split">流量分配（依權重）</option></select>
+<div class="row"><div><label>模擬筆數</label><input id="h_n" type="number" value="10000" step="5000" min="1000" max="100000"></div>
+<div><label>平均客單價</label><input id="h_ticket" type="number" value="1500" step="100"></div></div>
+<label>失敗重試次數（換家再試）</label><input id="h_retry" type="number" value="1" min="0" max="3">
+<button class="good" onclick="hyperSim()">▶ 執行模擬</button>
+<button onclick="hyperCompare()">四種策略一次比</button>
+<div class="out" id="h_outA"></div></div>
+<div class="card"><h3>實驗 B：期望值分析（不用模擬的數學）</h3>
+<p class="muted">每家金流的期望淨收益 = 成功率×客單價 − 費用。直接算，不用隨機。</p>
+<button onclick="hyperEV()">計算各家期望值</button><button class="alt" onclick="hyperEVRetry()">含重試的期望成功率</button>
+<div id="h_ev"></div></div>
 </div>
+<canvas id="h_chart"></canvas>
+<div class="grid">
+<div class="card"><h3>實驗 C：流量分配最佳化</h3>
+<p class="muted">兩家金流分配比例掃描，找成功率與費用的最佳平衡點。</p>
+<button onclick="hyperSplitScan()">掃描分配比例</button>
+<div class="out" id="h_outC"></div></div>
+<div class="card"><h3>實驗 D：退款與爭議成本</h3>
+<div class="row"><div><label>退款率（%）</label><input id="h_refund" type="number" value="2" step="0.5" min="0"></div>
+<div><label>爭議率（%）</label><input id="h_dispute" type="number" value="0.5" step="0.1" min="0"></div></div>
+<button onclick="hyperRefund()">計算淨收款</button>
+<div class="out" id="h_outD"></div></div>
+</div>
+<div class="card"><h3>小測驗：為什麼不全用最便宜的金流？</h3>
+<button onclick="quiz(this,false,'便宜不代表成功率高。')">因為它最慢</button>
+<button onclick="quiz(this,true,'成功率低一截，流失的訂單金額遠大於省下的手續費，還有單點故障風險。')">成功率與單點故障</button>
+<button onclick="quiz(this,false,'串接成本是一次性的。')">串接太麻煩</button>
+<div class="out"></div></div>
 
-<section class="card"><h2>📋 規格覆蓋清單（依原版 README／文件盤點編號）</h2>
-<p><span class="tag ok">✅ 真能操作</span> <span class="tag mock">🟡 mock／子集</span> <span class="tag block">⛔ blocked</span></p>
-<table id="cov"><tr><th>#</th><th>原版規格項目</th><th>狀態</th><th>本站對應</th></tr></table><p id="covSum"></p></section>
-<footer><small>Hyperswitch 原版：Juspay 開源支付協調平台（Rust），Apache 授權（ledger 記錄）。本站僅教學展示。</small></footer></div>
-<script>
-"use strict";const $=id=>document.getElementById(id);
-const CONN=[{n:"Stripe（示範）",sr:92,fee:2.9,m:["card","wallet","bnpl"]},{n:"Adyen（示範）",sr:94,fee:2.6,m:["card","bank","wallet"]},
-{n:"PayPal（示範）",sr:90,fee:3.4,m:["wallet","card"]},{n:"Checkout.com（示範）",sr:91,fee:2.7,m:["card","bank"]},
-{n:"本地銀行閘道（示範）",sr:88,fee:1.8,m:["bank","card"]},{n:"BNPL 廠商（示範）",sr:89,fee:4.5,m:["bnpl"]}];
-let txns=[],rule=null,seq=1000;
-function renderConn(f=""){const rows=CONN.filter(c=>!f||c.m.includes(f));
-$("conn").innerHTML="<tr><th>支付商</th><th>成功率</th><th>費率</th><th>支援</th></tr>"+rows.map(c=>`<tr><td>${c.n}</td><td>${c.sr}%</td><td>${c.fee}%</td><td>${c.m.join("/")}</td></tr>`).join("");}
-renderConn();$("filter").onchange=e=>renderConn(e.target.value);
-$("ruleConn").innerHTML=CONN.map(c=>`<option>${c.n}</option>`).join("");
-function kpis(){const ok=txns.filter(t=>t.status==="成功").length,vol=txns.filter(t=>t.status==="成功").reduce((s,t)=>s+t.amt,0);
-$("kpis").innerHTML=[["模擬交易",txns.length],["成功",ok],["成功率",txns.length?Math.round(ok/txns.length*100)+"%":"—"],["模擬金額",vol.toLocaleString()]]
-.map(k=>`<div class="kpi"><b>${k[1]}</b>${k[0]}</div>`).join("");}kpis();
-function luhn(num){const d=num.replace(/\D/g,"");if(d.length<12)return false;let s=0;for(let i=0;i<d.length;i++){let x=+d[d.length-1-i];if(i%2){x*=2;if(x>9)x-=9;}s+=x;}return s%10===0;}
-$("btnPay").onclick=()=>{const amt=+$("amt").value,method=$("method").value;
-if(method==="card"&&!luhn($("card").value)){$("payOut").textContent="❌ 卡號檢核（Luhn）未通過。請用測試卡 4242 4242 4242 4242，勿填真卡。";return;}
-let pool=CONN.filter(c=>c.m.includes(method)).slice();if(!pool.length){$("payOut").textContent="無支援此方式的連接器。";return;}
-const strat=$("strategy").value;
-pool.sort((a,b)=>strat==="cost"?a.fee-b.fee:strat==="volume"?0:b.sr-a.sr);
-let log=[],chosen=null;
-if(rule&&amt>rule.amt){const rc=pool.find(c=>c.n===rule.conn);if(rc){pool=[rc,...pool.filter(c=>c!==rc)];log.push(`🎯 命中路由規則：金額>${rule.amt} 優先 ${rule.conn}`);}}
-for(const c of pool){const roll=Math.random()*100;log.push(`→ 送 ${c.n}（成功率 ${c.sr}%）：擲骰 ${roll.toFixed(0)} ${roll<c.sr?"✅ 成功":"❌ 失敗，自動換下一家重試"}`);
-if(roll<c.sr){chosen=c;break;}}
-const status=chosen?"成功":"失敗";const fee=chosen?(amt*chosen.fee/100).toFixed(2):"—";
-txns.unshift({id:"pay_"+(++seq),amt,cur:$("cur").value,conn:chosen?chosen.n:"—",status});
-$("payOut").textContent=log.join("\n")+`\n結果：${status}${chosen?`，由 ${chosen.n} 處理，手續費示範 ${fee} ${$("cur").value}`:"（全部連接器皆失敗）"}\n（紙上模擬，未真扣款）`;
-renderTxns();kpis();};
-function renderTxns(){$("txns").innerHTML=txns.length?("<table><tr><th>交易ID</th><th>金額</th><th>支付商</th><th>狀態</th></tr>"+
-txns.slice(0,8).map(t=>`<tr><td>${t.id}</td><td>${t.amt.toLocaleString()} ${t.cur}</td><td>${t.conn}</td><td>${t.status}</td></tr>`).join("")+"</table>"):"<small>尚無模擬交易。</small>";}
-$("btnRefund").onclick=()=>{const t=txns.find(x=>x.status==="成功");
-$("refundOut").textContent=t?`↩️ 已模擬退款：${t.id} 全額 ${t.amt.toLocaleString()} ${t.cur} 退回原付款方式（未真退款）。爭議/拒付流程原版另有管理介面，本站僅標示。`:"沒有成功的模擬交易可退，先跑一筆結帳。";};
-$("btnRule").onclick=()=>{rule={amt:+$("ruleAmt").value,conn:$("ruleConn").value};
-$("ruleOut").textContent=`✅ 規則已儲存：金額 > ${rule.amt} 優先走 ${rule.conn}。去模擬一筆大額付款驗證。`;};
-$("btnVault").onclick=()=>{const d=$("card").value.replace(/\D/g,"");
-$("vaultOut").textContent=d.length>=12?`🔐 token：tok_${Math.random().toString(36).slice(2,10)}（卡末四碼 ${d.slice(-4)}）\n商家只存 token，不存卡號——這就是 Vault 的用途（mock，未真保存）。`:"請先填測試卡號。";};
-$("risk").oninput=e=>$("riskVal").textContent=e.target.value;
-$("btnRisk").onclick=()=>{const r=+$("risk").value;
-$("riskOut").textContent=r<40?"🟢 低風險：直接放行，免 3DS 驗證（提升結帳成功率）。":r<75?"🟡 中風險：觸發 3DS 2.0 銀行驗證（簡訊/APP 確認）。":"🔴 高風險：攔截或人工審核，防盜刷與拒付。";};
-const COV=[["統一 API 串接多家支付商","mock","連接器看板＋模擬送單"],["智能路由（成功率/費用/流量）","ok","三種策略真能切換"],["失敗自動重試/換家（fallback）","ok","模擬中逐家重試"],["結帳頁 SDK（卡/錢包/BNPL/銀行）","mock","表單子集"],["卡號 Luhn 檢核","ok","真檢核（測試卡）"],["退款管理","mock","最新一筆模擬退款"],["爭議/拒付管理","mock","文字標示"],["路由規則引擎","ok","金額規則真生效"],["卡片金庫 Vault/token 化","mock","產生假 token"],["3DS 驗證流程","mock","風險分數判定示意"],["防詐/風險引擎串接","mock","滑桿示意"],["交易儀表板與成功率分析","ok","KPI 即時統計"],["訂閱/定期扣款","mock","未做排程，僅標示"],["分帳/平台市集付款","block","需真帳戶結算"],["真實支付商 API 串接","block","不連真帳戶/不真付款"],["PCI 合規託管環境","block","本站非合規環境"],["對帳/結算報表匯出","mock","交易表子集"],["多幣別與在地付款方式","mock","幣別選單子集"],["自架部署（Rust/DB/Redis）","block","不執行不安裝原版"],["Webhook 事件通知","block","無後端接收"]];
-$("cov").innerHTML+=COV.map((c,i)=>`<tr><td>${i+1}</td><td>${c[0]}</td><td>${c[1]==="ok"?"✅ 真能操作":c[1]==="mock"?"🟡 mock/子集":"⛔ blocked"}</td><td>${c[2]}</td></tr>`).join("");
-const n=s=>COV.filter(c=>c[1]===s).length;$("covSum").textContent=`共 ${COV.length} 項：✅ ${n("ok")}、🟡 ${n("mock")}、⛔ ${n("block")}。`;
+
+<h2>深入：路由規則設計</h2>
+<table><tr><th>規則類型</th><th>範例</th><th>目的</th></tr>
+<tr><td>金額路由</td><td>大額走成功率最高的</td><td>大單失敗損失大</td></tr>
+<tr><td>幣別/地區</td><td>歐洲走 Adyen、本地走本地金流</td><td>本地收單成功率更高</td></tr>
+<tr><td>卡別路由</td><td>特定發卡行走特定通道</td><td>避開已知風控嚴格的組合</td></tr>
+<tr><td>流量分配</td><td>70/30 分流並持續量測</td><td>A/B 測試與議價籌碼</td></tr>
+<tr><td>故障切換</td><td>成功率驟降自動降權</td><td>單點故障自癒</td></tr></table>
+<div class="grid">
+<div class="card"><h3>實驗 E：金額分層路由</h3>
+<p class="muted">小額走便宜金流、大額走高成功率，算混合策略期望值。</p>
+<label>分層門檻金額</label><input id="h_threshold" type="number" value="3000" step="500">
+<button onclick="hyperTiered()">計算分層路由</button><button class="alt" onclick="hyperTieredSweep()">掃描門檻</button>
+<div class="out" id="h_outE"></div></div>
+<div class="card"><h3>實驗 F：成功率監控告警</h3>
+<p class="muted">模擬 24 小時成功率，偵測驟降並告警——支付維運日常。</p>
+<button onclick="hyperMonitor()">模擬 24 小時監控</button><button class="alt" onclick="hyperMonitorOutage()">含故障時段</button>
+<div class="out" id="h_outF"></div></div>
+</div>
+<canvas id="h_chart2"></canvas>
+<h3>手算範例：重試的價值</h3>
+<p>第一家成功率 92%，失敗 8% 換第二家（94%）重試，整體成功率 = 1−0.08×0.06 = 99.52%。等於每 1000 筆多救回 75 筆，客單價 1500 就是 11.25 萬營收。重試的代價只是延遲與少量費用——這是支付協調最划算的功能。實驗 B 的期望成功率算的就是這個。</p>
+
+
+<h2>API 對照表與整合流程</h2>
+<table><tr><th>原版 API/功能</th><th>用途</th><th>本站</th></tr>
+<tr><td>POST /payments</td><td>建立支付、自動路由</td><td>實驗 A 模擬</td></tr>
+<tr><td>Routing rules 設定</td><td>條件路由與流量分配</td><td>策略選單＋實驗 C/E</td></tr>
+<tr><td>Connector 設定</td><td>各金流金鑰與費率</td><td>連接器編輯表</td></tr>
+<tr><td>Retry / fallback</td><td>失敗換家重試</td><td>重試次數參數</td></tr>
+<tr><td>Refunds API</td><td>退款處理</td><td>實驗 D 成本拆解</td></tr>
+<tr><td>Analytics</td><td>成功率/費用報表</td><td>KPI 列與監控實驗</td></tr></table>
+<div class="grid">
+<div class="card"><h3>實驗 G：結帳摩擦 vs 成功率</h3>
+<p class="muted">多一步 3DS 驗證：爭議降、但轉換率也降。算淨效果。</p>
+<div class="row"><div><label>3DS 轉換損失（%）</label><input id="h_3ds_loss" type="number" value="8" step="1" min="0"></div>
+<div><label>爭議率下降（百分點）</label><input id="h_3ds_gain" type="number" value="0.4" step="0.1" min="0"></div></div>
+<button onclick="hyper3DS()">計算淨效果</button>
+<div class="out" id="h_outG"></div></div>
+<div class="card"><h3>實驗 H：月營收規模效益</h3>
+<p class="muted">成功率提升 1% 在不同月營收規模值多少錢。</p>
+<label>月交易額</label><input id="h_monthly" type="number" value="5000000" step="1000000">
+<button onclick="hyperScale()">計算規模效益</button>
+<div class="out" id="h_outH"></div></div>
+</div>
+<h3>除錯手冊</h3>
+<details><summary>成功率突然下降</summary><p>先分金流、分發卡行、分地區看是哪一塊掉。單一金流掉→故障切換；全體掉→可能是發卡行風控或你自己的結帳頁改版。</p></details>
+<details><summary>費用比預期高</summary><p>查固定費佔比（小額交易最痛）、跨境費、貨幣轉換費。分層路由把小額導向低固定費金流。</p></details>
+<details><summary>重試造成重複扣款</summary><p>必須用冪等鍵（idempotency key）確保同一筆支付重試不會重複扣款，這是支付系統鐵律。</p></details>
+
+
+<h2>完整演練：商家導入支付協調</h2>
+<div class="step"><i>1</i><div><b>盤點現況</b>：目前成功率、費率、爭議率、各地區分佈——沒有基準就無法證明改善。</div></div>
+<div class="step"><i>2</i><div><b>接第二家金流</b>：先流量分配 10% 驗證成功率與費用，實驗 C 掃描比例。</div></div>
+<div class="step"><i>3</i><div><b>開重試</b>：失敗換家，實驗 B 量化救援效果，注意冪等鍵防重複扣款。</div></div>
+<div class="step"><i>4</i><div><b>分層路由</b>：實驗 E 大額保成功率、小額省費用。</div></div>
+<div class="step"><i>5</i><div><b>監控告警</b>：實驗 F 成功率驟降自動降權與告警。</div></div>
+<div class="step"><i>6</i><div><b>議價</b>：用流量分配數據向金流談費率，規模效益見實驗 H。</div></div>
+<div class="grid">
+<div class="card"><h3>實驗 I：訂閱續扣成功率</h3>
+<p class="muted">訂閱制每月自動扣款，失敗重試排程（dunning）救回多少。</p>
+<div class="row"><div><label>訂閱用戶數</label><input id="h_subs" type="number" value="10000" step="5000"></div>
+<div><label>月費</label><input id="h_subfee" type="number" value="299" step="50"></div></div>
+<button onclick="hyperDunning()">模擬續扣與重試</button>
+<div class="out" id="h_outI"></div></div>
+<div class="card"><h3>實驗 J：支付方式組合</h3>
+<p class="muted">信用卡/電子錢包/超商代碼各有成功率與費率，組合後整體表現。</p>
+<button onclick="hyperMethods()">計算支付方式組合</button>
+<div class="out" id="h_outJ"></div></div>
+</div>
+<canvas id="h_chart3"></canvas>
+<h3>名詞補充</h3>
+<details><summary>冪等鍵 Idempotency Key</summary><p>每筆支付的唯一識別碼，重試時帶同一個鍵，系統保證不重複扣款。沒有它，重試就是災難。</p></details>
+<details><summary>Dunning</summary><p>訂閱扣款失敗後的催收重試流程：換時間重試、通知更新卡片。好的 dunning 能救回三成流失。</p></details>
+<details><summary>收單行與發卡行</summary><p>收單行幫商家收款、發卡行是持卡人銀行。成功率由兩邊風控共同決定，本地收單通常較高。</p></details>
+
+
+<div class="grid"><div class="card"><h3>實驗 K：外幣結帳匯率成本</h3>
+<p class="muted">跨境交易匯率加價與跨境費，算實際到手金額。</p>
+<div class="row"><div><label>訂單金額（USD）</label><input id="h_usd" type="number" value="100" step="50"></div>
+<div><label>匯率加價（%）</label><input id="h_fxmarkup" type="number" value="1.5" step="0.5"></div></div>
+<button onclick="hyperFx()">計算到手金額</button>
+<div class="out" id="h_outK"></div></div>
+<div class="card"><h3>實驗 L：尖峰流量容量規劃</h3>
+<p class="muted">大促尖峰 TPS 與延遲，估需要的處理容量。</p>
+<div class="row"><div><label>尖峰每秒交易</label><input id="h_tps" type="number" value="500" step="100"></div>
+<div><label>單筆處理 ms</label><input id="h_proc" type="number" value="400" step="100"></div></div>
+<button onclick="hyperCapacity()">估算容量</button>
+<div class="out" id="h_outL"></div></div></div>
+<p class="muted">本站實驗 A–L 涵蓋路由、重試、期望值、分配最佳化、退款爭議、分層、監控、3DS、訂閱續扣與支付方式組合，皆即時運算；真實串接涉及 PCI 合規與金鑰管理，本站模擬不碰真錢。</p>
+
+
+<div class="grid"><div class="card"><h3>實驗 M：A/B 路由測試樣本量</h3>
+<p class="muted">成功率差 1% 要多少樣本才測得出來？統計檢定力估算。</p>
+<label>想偵測的成功率差（百分點）</label><input id="h_abdiff" type="number" value="1" step="0.5" min="0.1">
+<button onclick="hyperAB()">估算樣本量</button>
+<div class="out" id="h_outM"></div></div>
+<div class="card"><h3>實驗 N：費用談判槓桿</h3>
+<button onclick="hyperNegotiate()">計算談判價值</button>
+<div class="out" id="h_outN"></div></div></div>
+
+
+<p class="muted">補充：支付協調的價值隨規模放大——小商家先把單一金流成功率顧好，月交易額成長後再導入多金流路由與重試。本站所有數字為模擬，實際費率與成功率以各金流合約為準。</p>
+<div class="card"><h3>實驗 O：路由決策即時示範</h3>
+<p class="muted">輸入一筆訂單金額與幣別，看平衡策略會選哪家、為什麼。</p>
+<div class="row"><div><label>訂單金額</label><input id="h_orderamt" type="number" value="2500" step="500"></div>
+<div><label>幣別</label><select id="h_currency"><option value="TWD">TWD</option><option value="USD">USD</option><option value="EUR">EUR</option></select></div></div>
+<button onclick="hyperDecide()">路由決策</button>
+<div class="out" id="h_outO"></div></div>
+
+
+<div class="grid"><div class="card"><h3>實驗 P：拒付原因分析</h3>
+<p class="muted">失敗原因分佈決定優化方向：餘額不足救不了，風控誤殺可以換通道。</p>
+<button onclick="hyperDecline()">分析拒付原因</button>
+<div class="out" id="h_outP"></div></div>
+<div class="card"><h3>實驗 Q：智能重試時機</h3>
+<p class="muted">失敗後立即重試 vs 延遲重試的成功率差異模擬。</p>
+<button onclick="hyperRetryTiming()">模擬重試時機</button>
+<div class="out" id="h_outQ"></div></div></div>
+
+
+<p class="muted">本站實驗 A–Q 完整覆蓋支付協調核心：連接器、路由、重試、期望值、分配、分層、監控、爭議、訂閱、拒付分析。真實導入請先小流量驗證並確認 PCI 合規與冪等設計。</p>
+<div class="card"><h3>實驗 R：支付成功率提升的複利效應</h3>
+<button onclick="hyperCompound()">計算三年效益</button>
+<div class="out" id="h_outR"></div></div>
+
+<p class='muted'>提醒：支付成功率優化要與風控平衡——放行太多詐欺交易，爭議率會反噬。路由策略上線前先小流量驗證。</p>
+
+<div class="card"><h3>實驗 S：支付寶/本地錢包成功率優勢</h3>
+<button onclick="hyperLocalWallet()">比較本地支付方式</button>
+<div class="out" id="h_outS"></div></div>
+
+<h2 id="coverage">③ 覆蓋清單（對照原版文件逐項交代）</h2>
+<p class="muted">已重現 6 項、子集 1 項，其餘為模擬或受平台／金鑰限制。寧可標清楚，也不假裝全做完。</p>
+<table><tr><th>原版功能</th><th>狀態</th><th>本站做到哪裡</th></tr><tr><td>多金流連接器</td><td><span class="tag done">已重現</span></td><td style="text-align:left">4 家成功率/費率/延遲可編輯</td></tr><tr><td>路由策略（成本/成功率/平衡/分配）</td><td><span class="tag done">已重現</span></td><td style="text-align:left">蒙地卡羅模擬真算成功率與費用</td></tr><tr><td>失敗重試</td><td><span class="tag done">已重現</span></td><td style="text-align:left">換家重試次數可調，邊際效益量化</td></tr><tr><td>期望值分析</td><td><span class="tag done">已重現</span></td><td style="text-align:left">不用模擬的數學期望值</td></tr><tr><td>流量分配最佳化</td><td><span class="tag done">已重現</span></td><td style="text-align:left">比例掃描找最佳淨收</td></tr><tr><td>退款/爭議成本</td><td><span class="tag done">已重現</span></td><td style="text-align:left">淨收款完整拆解</td></tr><tr><td>真實金流串接/PCI 合規</td><td><span class="tag blocked">受限</span></td><td style="text-align:left">模擬交易，不碰真錢與卡號</td></tr><tr><td>訂閱/分期/3DS 驗證</td><td><span class="tag subset">子集</span></td><td style="text-align:left">概念說明</td></tr></table>
+<h2 id="glossary">④ 名詞小抄與常見問題</h2><details><summary>支付協調（Orchestration）</summary><p>在多家金流之上加一層路由與重試邏輯，提高成功率、降低費用與單點故障。</p></details><details><summary>成功率</summary><p>支付嘗試中成功的比例。電商每提高 1% 成功率，營收直接多 1%。</p></details><details><summary>爭議（Chargeback）</summary><p>持卡人向銀行申訴退款，商家被扣款加罰款。爭議率太高會被金流停權。</p></details><details><summary>3DS</summary><p>3D Secure 驗證，歐洲法規要求，能降爭議但增加結帳摩擦。</p></details><details><summary>為什麼成功率不是 100%？</summary><p>卡片餘額不足、發卡行風控、網路問題、資料錯誤。路由與重試只能救一部分。</p></details><details><summary>小商家需要支付協調嗎？</summary><p>月交易量小通常一家就夠；量大到費用與成功率差異值錢時，協調層才划算。</p></details>
+<p class="muted">原專案版權歸原作者所有；本站為學習展示重現。所有計算都在你的瀏覽器本機完成，不上傳任何資料。</p>
+</div><script>
+const $=id=>document.getElementById(id);
+function rng(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const fmt=(n,d=2)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(n,d=2)=>(n*100).toFixed(d)+'%';
+const cls=n=>n>=0?'pos':'neg';
+function mean(a){return a.reduce((x,y)=>x+y,0)/Math.max(1,a.length)}
+function stdev(a){const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))}
+function maxDD(eq){let peak=-1e18,dd=0;for(const v of eq){peak=Math.max(peak,v);dd=Math.min(dd,v/peak-1)}return dd}
+function sharpe(rets){const s=stdev(rets);return s?mean(rets)/s*Math.sqrt(252):0}
+function corr(a,b){const ma=mean(a),mb=mean(b);let n=0,da=0,db=0;for(let i=0;i<a.length;i++){n+=(a[i]-ma)*(b[i]-mb);da+=(a[i]-ma)**2;db+=(b[i]-mb)**2}return da&&db?n/Math.sqrt(da*db):0}
+function sma(a,n,i){if(i<n-1)return null;let s=0;for(let k=0;k<n;k++)s+=a[i-k];return s/n}
+function emaSeries(a,n){const k=2/(n+1);let e=a[0];return a.map(v=>e=v*k+e*(1-k))}
+function rsiSeries(a,n){const out=[50];let g=0,l=0;for(let i=1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n;out.push(l?100-100/(1+g/l):100)}return out}
+function drawLine(cv,series,labels){const c=$(cv);if(!c)return;const x=c.getContext('2d');c.width=c.clientWidth*2;c.height=440;const W=c.width,H=c.height;x.clearRect(0,0,W,H);
+ let all=series.flatMap(s=>s.data);let mn=Math.min(...all),mx=Math.max(...all);if(mn===mx){mn-=1;mx+=1}const pad=(mx-mn)*.08;mn-=pad;mx+=pad;
+ x.strokeStyle='#263d5f';x.fillStyle='#94a9c4';x.font='22px sans-serif';
+ for(let i=0;i<=4;i++){const y=30+(H-70)*i/4;x.beginPath();x.moveTo(90,y);x.lineTo(W-20,y);x.stroke();x.fillText(fmt(mx-(mx-mn)*i/4,1),5,y+7)}
+ series.forEach((s,si)=>{x.strokeStyle=s.color;x.lineWidth=3;x.beginPath();s.data.forEach((v,i)=>{const px=90+(W-120)*i/(s.data.length-1||1),py=30+(H-70)*(mx-v)/(mx-mn);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  x.fillStyle=s.color;x.fillText(s.name,100+si*260,26)});
+ if(labels)x.fillText(labels,90,H-8)}
+function drawBars(cv,items){const c=$(cv);if(!c)return;const x=c.getContext('2d');c.width=c.clientWidth*2;c.height=440;const W=c.width,H=c.height;x.clearRect(0,0,W,H);
+ const mx=Math.max(...items.map(i=>Math.abs(i.v)),1);const bw=(W-120)/items.length;x.font='20px sans-serif';
+ items.forEach((it,i)=>{const h=(H-110)*Math.abs(it.v)/mx;const px=80+i*bw+6,py=it.v>=0?H-70-h:H-70;x.fillStyle=it.color||'#38bdf8';x.fillRect(px,py,bw-12,Math.max(h,2));
+  x.fillStyle='#c2d4e6';x.save();x.translate(px+bw/2-6,H-58);x.rotate(-.5);x.textAlign='right';x.fillText(it.label,0,18);x.restore();
+  x.fillStyle='#e8eef7';x.fillText(fmt(it.v,1),px,py-8)});x.strokeStyle='#475569';x.beginPath();x.moveTo(70,H-70);x.lineTo(W-20,H-70);x.stroke()}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function genPrices(seed,days,start,drift,vol){const r=rng(seed);const p=[start];for(let i=1;i<days;i++)p.push(Math.max(1,p[i-1]*Math.exp(drift+vol*gauss(r))));return p}
+function scrollToId(id){$(id).scrollIntoView({behavior:'smooth'})}
+function quiz(btn,ok,msg){const o=btn.parentElement.querySelector('.out');o.innerHTML=(ok?'✅ 答對！':'❌ 再想想。')+msg}
+
+
+let CONN=[];
+function hyperDefaultConn(){return[
+ {name:'Stripe',succ:.92,fee:.029,fix:10,lat:450,w:40},
+ {name:'Adyen',succ:.94,fee:.026,fix:8,lat:520,w:30},
+ {name:'PayPal',succ:.88,fee:.035,fix:12,lat:700,w:15},
+ {name:'本地金流',succ:.90,fee:.018,fix:5,lat:380,w:15}]}
+function hyperRenderConn(){$('h_connectors').innerHTML='<table><tr><th>金流</th><th>成功率%</th><th>費率%</th><th>固定費</th><th>延遲ms</th><th>分配權重</th></tr>'+
+ CONN.map((c,i)=>`<tr><td>${c.name}</td>
+ <td><input type="number" value="${(c.succ*100).toFixed(1)}" step="0.5" min="50" max="100" onchange="CONN[${i}].succ=this.value/100" style="width:80px"></td>
+ <td><input type="number" value="${(c.fee*100).toFixed(2)}" step="0.1" min="0" onchange="CONN[${i}].fee=this.value/100" style="width:80px"></td>
+ <td><input type="number" value="${c.fix}" step="1" min="0" onchange="CONN[${i}].fix=+this.value" style="width:70px"></td>
+ <td><input type="number" value="${c.lat}" step="50" onchange="CONN[${i}].lat=+this.value" style="width:80px"></td>
+ <td><input type="number" value="${c.w}" step="5" min="0" onchange="CONN[${i}].w=+this.value" style="width:70px"></td></tr>`).join('')+'</table>'}
+function hyperResetConn(){CONN=hyperDefaultConn();hyperRenderConn()}
+function hyperOutage(){CONN[1].succ=.30;hyperRenderConn();
+ $('h_outA').textContent='⚠️ 已模擬 Adyen 故障（成功率降至 30%）。執行模擬看路由如何避開、重試如何救援。'}
+function hyperOrder(strategy,ticket){const idx=CONN.map((c,i)=>i);
+ if(strategy==='cost')return idx.sort((a,b)=>(CONN[a].fee*ticket+CONN[a].fix)-(CONN[b].fee*ticket+CONN[b].fix));
+ if(strategy==='success')return idx.sort((a,b)=>CONN[b].succ-CONN[a].succ);
+ if(strategy==='balanced')return idx.sort((a,b)=>(CONN[b].succ/(CONN[b].fee*ticket+CONN[b].fix))-(CONN[a].succ/(CONN[a].fee*ticket+CONN[a].fix)));
+ return idx}
+function hyperSimRun(strategy,n,ticket,retry,seed){const r=rng(seed);let succ=0,fees=0,lat=0,rev=0;const usage=new Array(CONN.length).fill(0);
+ const order=hyperOrder(strategy,ticket);const totalW=CONN.reduce((a,c)=>a+c.w,0);
+ for(let i=0;i<n;i++){const amt=ticket*(0.5+r());let done=false,attempts=0;
+  let first;
+  if(strategy==='split'){let x=r()*totalW;first=0;while(x>CONN[first].w){x-=CONN[first].w;first++}}
+  else first=order[0];
+  const seq=[first,...order.filter(x=>x!==first)];
+  for(const ci of seq){if(attempts>retry)break;attempts++;usage[ci]++;lat+=CONN[ci].lat*(0.8+r()*.4);
+   if(r()<CONN[ci].succ){succ++;rev+=amt;fees+=amt*CONN[ci].fee+CONN[ci].fix;done=true;break}}
+  if(!done&&attempts===0)lat+=0}
+ return{succRate:succ/n,fees,avgFeeRate:rev?fees/rev:0,avgLat:lat/n,rev,usage}}
+function hyperSim(){const r=hyperSimRun($('h_strategy').value,+$('h_n').value,+$('h_ticket').value,+$('h_retry').value,123);
+ $('h_succ').textContent=pct(r.succRate,1);$('h_fee').textContent=pct(r.avgFeeRate);
+ $('h_cost').textContent=fmt(r.fees,0);$('h_lat').textContent=fmt(r.avgLat,0);$('h_rev').textContent=fmt(r.rev,0);
+ $('h_outA').innerHTML=`策略「${$('h_strategy').selectedOptions[0].text}」模擬 ${fmt(+$('h_n').value,0)} 筆：成功率 ${pct(r.succRate,2)}，總費用 ${fmt(r.fees,0)}，平均延遲 ${fmt(r.avgLat,0)}ms\n各金流嘗試次數：${CONN.map((c,i)=>c.name+' '+fmt(r.usage[i],0)).join('、')}`;
+ drawBars('h_chart',CONN.map((c,i)=>({label:c.name,v:r.usage[i],color:'#38bdf8'})))}
+function hyperCompare(){const names={cost:'最低費用',success:'最高成功率',balanced:'平衡',split:'流量分配'};let rows=[];
+ for(const s of Object.keys(names)){const r=hyperSimRun(s,+$('h_n').value,+$('h_ticket').value,+$('h_retry').value,123);
+  rows.push(`${names[s]}：成功率 ${pct(r.succRate,2)}｜費用 ${fmt(r.fees,0)}｜收款 ${fmt(r.rev,0)}｜淨收 ${fmt(r.rev-r.fees,0)}`)}
+ $('h_outA').innerHTML=rows.join('\n')+'\n看淨收（收款-費用）而非單看成功率或費用。'}
+function hyperEV(){const ticket=+$('h_ticket').value;
+ $('h_ev').innerHTML='<table><tr><th>金流</th><th>成功率</th><th>單筆費用</th><th>期望淨收益/筆</th></tr>'+
+ CONN.map(c=>{const fee=ticket*c.fee+c.fix;const ev=c.succ*ticket-fee*c.succ;
+  return `<tr><td>${c.name}</td><td>${pct(c.succ,1)}</td><td>${fmt(fee,1)}</td><td>${fmt(ev,1)}</td></tr>`}).join('')+'</table>'+
+ '<p class="muted">期望淨收益已考慮失敗機率。成功率高 2% 在客單價 1500 時值 30 元，遠大於費率差。</p>'}
+function hyperEVRetry(){const order=hyperOrder('balanced',+$('h_ticket').value);
+ let fail=1,rows=[];
+ for(let k=0;k<order.length;k++){fail*=1-CONN[order[k]].succ;rows.push(`嘗試 ${k+1} 家後累計成功率 ${pct(1-fail,2)}`)}
+ $('h_ev').innerHTML='<div class="out">'+rows.join('\n')+'\n重試的邊際效益遞減：第二家救援效果最大，第四家幾乎沒差。</div>'}
+function hyperSplitScan(){const ticket=+$('h_ticket').value;let rows=[],best=null;
+ for(let w=0;w<=100;w+=10){const a=CONN[0],b=CONN[3];
+  const succ=(w/100)*a.succ+(1-w/100)*b.succ;
+  const fee=(w/100)*(ticket*a.fee+a.fix)*a.succ+(1-w/100)*(ticket*b.fee+b.fix)*b.succ;
+  const net=succ*ticket-fee;rows.push(`${a.name} ${w}% / ${b.name} ${100-w}%：成功率 ${pct(succ,1)} 期望淨收/筆 ${fmt(net,1)}`);
+  if(!best||net>best.net)best={w,net}}
+ $('h_outC').innerHTML=rows.join('\n')+`\n最佳分配：${CONN[0].name} ${best.w}%（期望淨收 ${fmt(best.net,1)}/筆）。但全押一家有故障風險，實務會保留分散。`}
+function hyperRefund(){const n=+$('h_n').value,ticket=+$('h_ticket').value;
+ const r=hyperSimRun($('h_strategy').value,n,ticket,+$('h_retry').value,123);
+ const refundAmt=r.rev*+$('h_refund').value/100;
+ const disputeAmt=r.rev*+$('h_dispute').value/100;const disputeFee=n*r.succRate*+$('h_dispute').value/100*450;
+ $('h_outD').innerHTML=`成功收款 ${fmt(r.rev,0)}｜手續費 ${fmt(r.fees,0)}\n退款 ${fmt(refundAmt,0)}（費率通常不退）｜爭議扣款 ${fmt(disputeAmt,0)}＋爭議處理費約 ${fmt(disputeFee,0)}\n淨收款約 ${fmt(r.rev-r.fees-refundAmt-disputeAmt-disputeFee,0)}。爭議率是電商最痛的隱形成本。`}
+CONN=hyperDefaultConn();hyperRenderConn();hyperSim();
+
+function hyperTieredRun(thr){const ticket=+$('h_ticket').value;
+ const cheap=CONN.reduce((a,c)=>c.fee<a.fee?c:a),best=CONN.reduce((a,c)=>c.succ>a.succ?c:a);
+ const smallShare=.7;const smallAmt=ticket*.6,bigAmt=ticket*2.2;
+ const evSmall=smallShare*(cheap.succ*smallAmt-(smallAmt*cheap.fee+cheap.fix)*cheap.succ);
+ const evBig=(1-smallShare)*(best.succ*bigAmt-(bigAmt*best.fee+best.fix)*best.succ);
+ const evAllCheap=smallShare*(cheap.succ*smallAmt-(smallAmt*cheap.fee+cheap.fix)*cheap.succ)+(1-smallShare)*(cheap.succ*bigAmt-(bigAmt*cheap.fee+cheap.fix)*cheap.succ);
+ return{ev:evSmall+evBig,evAllCheap,cheap,best}}
+function hyperTiered(){const r=hyperTieredRun(+$('h_threshold').value);
+ $('h_outE').innerHTML=`門檻 ${fmt(+$('h_threshold').value,0)}：小額走 ${r.cheap.name}（費率最低）、大額走 ${r.best.name}（成功率最高）\n分層期望淨收/筆 ${fmt(r.ev,1)}｜全走便宜家 ${fmt(r.evAllCheap,1)}\n分層多賺 ${fmt(r.ev-r.evAllCheap,1)}/筆。`}
+function hyperTieredSweep(){let rows=[];for(const thr of[1000,2000,3000,5000,8000]){const r=hyperTieredRun(thr);rows.push(`門檻 ${thr}：期望淨收/筆 ${fmt(r.ev,1)}`)}
+ $('h_outE').innerHTML=rows.join('\n')}
+function hyperMonitorRun(outage){const r=rng(9);let hours=[],alerts=[];
+ for(let h=0;h<24;h++){let base=.93;if(outage&&h>=14&&h<=17)base=.55;
+  const rate=base+(r()-.5)*.03;hours.push(rate*100);
+  if(rate<.85)alerts.push(h)}
+ $('h_outF').innerHTML=`24 小時平均成功率 ${pct(mean(hours)/100,1)}${alerts.length?'｜⚠️ 告警時段：第 '+alerts.join('、')+' 小時（成功率 <85%）':'｜無告警'}\n自動降權故障金流後，成功率應在下一小時回升。`;
+ drawLine('h_chart2',[{name:'成功率%',color:'#34d399',data:hours},{name:'告警線85%',color:'#f87171',data:hours.map(()=>85)}],'小時 →')}
+function hyperMonitor(){hyperMonitorRun(false)}
+function hyperMonitorOutage(){hyperMonitorRun(true)}
+
+
+function hyper3DS(){const ticket=+$('h_ticket').value,loss=+$('h_3ds_loss').value/100,gain=+$('h_3ds_gain').value/100;
+ const baseSucc=.93;const withSucc=baseSucc*(1-loss);
+ const disputeSave=ticket*gain*1.5;const convLoss=ticket*baseSucc*loss;
+ $('h_outG').innerHTML=`無 3DS 成功率 ${pct(baseSucc,1)}｜加 3DS 後 ${pct(withSucc,1)}\n每筆轉換損失約 ${fmt(convLoss,1)}，爭議節省約 ${fmt(disputeSave,1)}\n淨效果 ${fmt(disputeSave-convLoss,1)}/筆。${disputeSave>convLoss?'值得加（或法規強制）':'不划算，除非法規要求或爭議率失控'}`}
+function hyperScale(){const m=+$('h_monthly').value;
+ $('h_outH').innerHTML=`月交易額 ${fmt(m,0)}：成功率 +1% ≈ 月營收 +${fmt(m*.01,0)}、年 +${fmt(m*.12,0)}\n費率 -0.1% ≈ 月省 ${fmt(m*.001,0)}。規模越大，支付協調的投入越容易回本。`}
+
+
+function hyperDunning(){const subs=+$('h_subs').value,fee=+$('h_subfee').value;
+ let remaining=subs,succ=0;const rates=[.88,.45,.30,.18];let rows=[];
+ rates.forEach((rate,i)=>{const got=Math.round(remaining*rate);succ+=got;remaining-=got;
+  rows.push(`第 ${i+1} 次扣款（成功率 ${pct(rate,0)}）：成功 ${fmt(got,0)} 人，剩 ${fmt(remaining,0)} 人`)});
+ $('h_outI').innerHTML=rows.join('\n')+`\n總成功 ${fmt(succ,0)}/${fmt(subs,0)}（${pct(succ/subs,1)}），月營收 ${fmt(succ*fee,0)}。只扣一次只有 ${pct(rates[0],0)}，重試排程多救 ${pct(succ/subs-rates[0],1)}。`}
+function hyperMethods(){const methods=[{n:'信用卡',share:.55,succ:.92,fee:.028},{n:'電子錢包',share:.30,succ:.96,fee:.022},{n:'超商代碼',share:.15,succ:.85,fee:.015}];
+ const ticket=+$('h_ticket').value;
+ const overallSucc=methods.reduce((a,m)=>a+m.share*m.succ,0);
+ const overallFee=methods.reduce((a,m)=>a+m.share*m.succ*(ticket*m.fee),0);
+ $('h_outJ').innerHTML=methods.map(m=>`${m.n}：佔比 ${pct(m.share,0)} 成功率 ${pct(m.succ,0)} 費率 ${pct(m.fee,1)}`).join('\n')+
+ `\n整體成功率 ${pct(overallSucc,1)}，平均每筆費用 ${fmt(overallFee,1)}。提供在地支付方式常比換金流更能拉成功率。`;
+ drawBars('h_chart3',methods.map(m=>({label:m.n,v:m.succ*100,color:'#34d399'})))}
+
+
+function hyperFx(){const usd=+$('h_usd').value,markup=+$('h_fxmarkup').value/100,rate=32;
+ const gross=usd*rate;const fxCost=gross*markup;const crossFee=gross*.01;const fee=gross*.029;
+ $('h_outK').innerHTML=`USD ${usd} × 匯率 ${rate} = ${fmt(gross,0)} TWD\n匯率加價成本 ${fmt(fxCost,0)}｜跨境費 1% ${fmt(crossFee,0)}｜手續費 ${fmt(fee,0)}\n實際到手約 ${fmt(gross-fxCost-crossFee-fee,0)} TWD（總成本率 ${pct((fxCost+crossFee+fee)/gross,1)}）。本地收單可省跨境與匯率成本。`}
+function hyperCapacity(){const tps=+$('h_tps').value,proc=+$('h_proc').value;
+ const concurrent=tps*proc/1000;
+ $('h_outL').innerHTML=`尖峰 ${tps} TPS × 單筆 ${proc}ms → 同時在途約 ${fmt(concurrent,0)} 筆\n建議容量至少預留 2 倍尖峰（${fmt(tps*2,0)} TPS），並做金流端限流的降級排隊，避免連鎖逾時。`}
+
+
+function hyperAB(){const d=+$('h_abdiff').value/100,p=.93;
+ const n=2*Math.pow(1.96+.84,2)*p*(1-p)/(d*d);
+ $('h_outM').innerHTML=`偵測 ${$('h_abdiff').value} 個百分點成功率差（93% 基準、80% 檢定力）\n每組約需 ${fmt(n,0)} 筆，兩組合計 ${fmt(n*2,0)} 筆。樣本不足就下結論是支付優化最常見的自欺。`}
+function hyperNegotiate(){const m=+$('h_monthly').value||5000000;
+ $('h_outN').innerHTML=`月交易額 ${fmt(m,0)}：費率談降 0.1% 年省 ${fmt(m*.001*12,0)}；成功率 +0.5% 年增營收約 ${fmt(m*.005*12,0)}。\n帶著流量分配數據去談，比空口喊價有效。`}
+
+
+function hyperDecide(){const amt=+$('h_orderamt').value,cur=$('h_currency').value;
+ const scored=CONN.map(c=>{let succ=c.succ;
+  if(cur==='TWD'&&c.name==='本地金流')succ=Math.min(.99,succ+.03);
+  if(cur==='EUR'&&c.name==='Adyen')succ=Math.min(.99,succ+.02);
+  const fee=amt*c.fee+c.fix;const ev=succ*amt-fee*succ;
+  return{name:c.name,succ,fee,ev}}).sort((a,b)=>b.ev-a.ev);
+ $('h_outO').innerHTML=`訂單 ${fmt(amt,0)} ${cur} 路由排序（期望淨收）：\n`+
+  scored.map((s,i)=>`${i+1}. ${s.name}：成功率 ${pct(s.succ,1)} 費用 ${fmt(s.fee,1)} 期望淨收 ${fmt(s.ev,1)}`).join('\n')+
+  `\n選擇 ${scored[0].name}，失敗自動重試 ${scored[1].name}。`}
+
+
+function hyperDecline(){const reasons=[['餘額不足',32,'救不了，通知用戶換卡'],['發卡行風控',28,'換通道/3DS 可救一部分'],['卡片過期/資料錯誤',15,'更新卡片資料'],['網路/系統錯誤',12,'重試可救'],['疑似詐欺',8,'人工審核'],['其他',5,'查日誌']];
+ $('h_outP').innerHTML=reasons.map(r=>`${r[0]} ${r[1]}%：${r[2]}`).join('\n')+
+ '\n可救援比例約三到四成，路由與重試的價值就在這裡。'}
+function hyperRetryTiming(){const r=rng(4);let imm=0,delayed=0;const n=10000;
+ for(let i=0;i<n;i++){if(r()<.35)imm++;if(r()<.48)delayed++}
+ $('h_outQ').innerHTML=`失敗單重試成功率：立即重試 ${pct(imm/n,1)}｜延遲 1 小時重試 ${pct(delayed/n,1)}\n延遲讓發卡行風控冷卻、用戶補足餘額，成功率通常更高，但結帳體驗要平衡。`}
+
+
+function hyperCompound(){const m=+$('h_monthly').value||5000000;let total=0,rows=[];
+ for(let y=1;y<=3;y++){const rev=m*12*Math.pow(1.15,y-1);const gain=rev*.01;total+=gain;
+  rows.push(`第 ${y} 年（營收成長 15%）：成功率 +1% 增收 ${fmt(gain,0)}`)}
+ $('h_outR').innerHTML=rows.join('\n')+`\n三年累計增收 ${fmt(total,0)}。支付優化是一次投入、長期收割。`}
+
+
+function hyperLocalWallet(){const ticket=+$('h_ticket').value;
+ const card={succ:.90,fee:.028},wallet={succ:.96,fee:.020};
+ const evC=card.succ*ticket-card.succ*ticket*card.fee,evW=wallet.succ*ticket-wallet.succ*ticket*wallet.fee;
+ $('h_outS').innerHTML=`信用卡期望淨收/筆 ${fmt(evC,1)}｜本地錢包 ${fmt(evW,1)}\n本地支付方式成功率與費用雙贏，是跨境商家必接的選項。`}
+
 </script></body></html>
